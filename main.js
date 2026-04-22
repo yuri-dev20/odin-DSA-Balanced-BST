@@ -207,6 +207,56 @@ class Tree {
 
         traverse(this.root);
     }
+
+    height(value) {
+        let current = this.root;
+
+        while (current) {
+            if (value === current.data) {
+                break;
+            }
+
+            if (value < current.data) {
+                current = current.left;
+            } else {
+                current = current.right;
+            }
+        }
+
+        if (!current) return undefined;
+
+        const getHeight = (node) => {
+            if (!node) return -1;
+
+            const leftHeight = getHeight(node.left);
+            const rightHeight = getHeight(node.right);
+
+            return 1 + Math.max(leftHeight, rightHeight);
+        };
+
+        return getHeight(current);
+    }
+
+    depth(value) {
+        let current = this.root;
+        let depth = 0;
+
+        while (current) {
+            if (value === current.data) {
+                return depth;
+            }
+
+            if (value < current.data) {
+                current = current.left;
+            } else {
+                current = current.right;
+            }
+
+            depth++;
+        }
+
+        return undefined;
+    }
 }
 
 const tree = new Tree([7, 4, 23, 8, 9]);
