@@ -257,12 +257,88 @@ class Tree {
 
         return undefined;
     }
+
+    isBalanced() {
+        const check = (node) => {
+            if (!node) return true;
+
+            const leftHeight = this.height(node.left?.data);
+            const rightHeight = this.height(node.right?.data);
+
+            if (Math.abs(leftHeight - rightHeight) > 1) {
+                return false;
+            }
+
+            return check(node.left) && check(node.right);
+        };
+
+        return check(this.root);
+    }
+
+    rebalance() {
+        const values = [];
+
+        const traverse = (node) => {
+            if (!node) return;
+
+            traverse(node.left);
+            values.push(node.data);
+            traverse(node.right);
+        };
+
+        traverse(this.root);
+
+        this.root = this.buildTree(values);
+    }
 }
 
-const tree = new Tree([7, 4, 23, 8, 9]);
-// prettyPrint(tree.root);
-// tree.insert(6);
-// prettyPrint(tree.root);
-// tree.deleteItem(6)
-// prettyPrint(tree.root);
-tree.levelOrderForEach(console.log); // That's cool!
+const initialArr = [10, 5, 15, 2, 7, 12, 20, 1, 3, 6, 8];
+const tree = new Tree(initialArr);
+
+console.log("Initial tree:");
+prettyPrint(tree.root);
+
+console.log("Is balanced?", tree.isBalanced());
+
+console.log("Level order:");
+tree.levelOrderForEach(console.log);
+
+console.log("Pre order:");
+tree.preOrderForEach(console.log);
+
+console.log("Post order:");
+tree.postOrderForEach(console.log);
+
+console.log("In order:");
+tree.inOrderForEach(console.log);
+
+// Unbalancing
+tree.insert(150);
+tree.insert(200);
+tree.insert(300);
+tree.insert(400);
+tree.insert(500);
+
+console.log("After unbalancing:");
+prettyPrint(tree.root);
+
+console.log("Is balanced after inserts?", tree.isBalanced());
+
+tree.rebalance();
+
+console.log("After rebalance:");
+prettyPrint(tree.root);
+
+console.log("Is balanced after rebalance?", tree.isBalanced());
+
+console.log("Level order:");
+tree.levelOrderForEach(console.log);
+
+console.log("Pre order:");
+tree.preOrderForEach(console.log);
+
+console.log("Post order:");
+tree.postOrderForEach(console.log);
+
+console.log("In order:");
+tree.inOrderForEach(console.log);
