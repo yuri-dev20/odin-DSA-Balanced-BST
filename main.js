@@ -39,6 +39,105 @@ class Tree {
 
         return build(sortedArray);
     }
+
+    includes(value) {
+        let curr = this.root;
+
+        while(curr) {
+            if (value === curr.data) {
+                return true;
+            }
+
+            if (value < curr.data) {
+                curr = curr.left;
+
+            } else {
+                curr = curr.right;
+            }
+        }
+
+        return false;
+    }
+
+    insert(value) {
+        if (!this.root) {
+            this.root = new Node(value);
+            return;
+        }
+
+        let curr = this.root;
+
+        while(true) {
+            if (value === curr.data) {
+                return;
+            }
+
+            if (value < curr.data) {
+                if (!curr.left) {
+                    curr.left = new Node(value);
+                    return;
+                }
+                
+                curr = curr.left;
+
+            } else {
+                if (!curr.right) {
+                    curr.right = new Node(value);
+                    return;
+                }
+
+                curr = curr.right;
+            }
+        }
+    }
+
+    deleteItem(value) {
+        const deleteRecursively = (node, value) => {
+            if (!node) return null;
+
+            if (value < node.data) {
+                node.left = deleteRecursively(node.left, value);
+                return node;
+            }
+
+            if (value > node.data) {
+                node.right = deleteRecursively(node.right, value);
+                return node;
+            }
+
+            if (!node.left && !node.right) {
+                return null;
+            }
+
+            if (!node.left) return node.right;
+            if (!node.right) return node.left;
+
+            let successorParent = node;
+            let successor = node.right;
+
+            while (successor.left) {
+                successorParent = successor;
+                successor = successor.left;
+            }
+
+            node.data = successor.data;
+
+            if (successorParent.left === successor) {
+                successorParent.left = successor.right;
+            } else {
+                successorParent.right = successor.right;
+            }
+
+            return node;
+        };
+
+        this.root = deleteRecursively(this.root, value);
+    }
 }
 
-// let tree = new Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 81]);
+const tree = new Tree([7, 4, 23, 8, 9]);
+prettyPrint(tree.root);
+tree.insert(6);
+prettyPrint(tree.root);
+tree.deleteItem(6)
+prettyPrint(tree.root);
