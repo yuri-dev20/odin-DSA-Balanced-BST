@@ -133,11 +133,86 @@ class Tree {
 
         this.root = deleteRecursively(this.root, value);
     }
+
+    levelOrderForEach(callback) {
+        if (!callback) {
+            throw new Error("Callback is required");
+        }
+
+        const queue = [];
+
+        if (this.root) {
+            queue.push(this.root);
+        }
+
+        while (queue.length > 0) {
+            const current = queue.shift();
+
+            callback(current.data);
+
+            if (current.left) {
+                queue.push(current.left);
+            }
+
+            if (current.right) {
+                queue.push(current.right);
+            }
+        }
+    }
+    
+    inOrderForEach(callback) {
+        if (!callback) {
+            throw new Error("Callback is required");
+        }
+
+        const traverse = (node) => {
+            if (!node) return;
+
+            traverse(node.left);
+            callback(node.data);
+            traverse(node.right);
+        };
+
+        traverse(this.root);
+    }
+
+    preOrderForEach(callback) {
+        if (!callback) {
+            throw new Error("Callback is required");
+        }
+
+        const traverse = (node) => {
+            if (!node) return;
+
+            callback(node.data);
+            traverse(node.left);
+            traverse(node.right);
+        };
+
+        traverse(this.root);
+    }
+
+    postOrderForEach(callback) {
+        if (!callback) {
+            throw new Error("Callback is required");
+        }
+
+        const traverse = (node) => {
+            if (!node) return;
+
+            traverse(node.left);
+            traverse(node.right);
+            callback(node.data);
+        };
+
+        traverse(this.root);
+    }
 }
 
 const tree = new Tree([7, 4, 23, 8, 9]);
-prettyPrint(tree.root);
-tree.insert(6);
-prettyPrint(tree.root);
-tree.deleteItem(6)
-prettyPrint(tree.root);
+// prettyPrint(tree.root);
+// tree.insert(6);
+// prettyPrint(tree.root);
+// tree.deleteItem(6)
+// prettyPrint(tree.root);
+tree.levelOrderForEach(console.log); // That's cool!
